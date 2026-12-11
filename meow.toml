@@ -1,0 +1,83 @@
+[project]
+name = "ControlSix"
+archs = ["armv7"]
+min_ios = "6.0"
+
+[vars]
+SDK = "${CONTROLSIX_SDK:-${MEOW_SDK_ARMV7}}"
+
+[slice.armv7]
+cc = "${MEOW_TC}/clang"
+ar = "${MEOW_TC}/llvm-ar"
+flags = ["-target", "arm-apple-darwin11", "-B", "${MEOW_TC}", "-arch", "armv7", "-miphoneos-version-min=6.0", "-isysroot", "${SDK}"]
+
+[product.ControlSix]
+kind = "tweak"
+src = ["src/ControlSix.m", "src/main.m", "src/media.m"]
+filter_bundles = ["com.apple.springboard", "com.apple.UIKit"]
+frameworks = ["Foundation", "UIKit", "CoreGraphics", "QuartzCore", "MediaPlayer", "AVFoundation"]
+libs = ["substrate", "System"]
+cflags = ["-fno-objc-arc", "-fblocks", "-Wno-return-type", "-fno-builtin-memcmp", "-I${MEOW_HEADERS}", "-F${MEOW_VENDOR_LIB}", "-Isrc"]
+ldflags = ["-L${MEOW_VENDOR_LIB}"]
+
+[product.ControlSixTorch]
+kind = "tweak"
+src = ["src/ControlSixTorch.m"]
+filter_executables = ["mediaserverd"]
+frameworks = ["Foundation"]
+libs = ["substrate", "System"]
+cflags = ["-fno-objc-arc", "-fblocks", "-I${MEOW_HEADERS}", "-F${MEOW_VENDOR_LIB}", "-Isrc"]
+ldflags = ["-L${MEOW_VENDOR_LIB}"]
+
+[product.ControlSixVoiceMemos]
+kind = "tweak"
+src = ["src/ControlSixVoiceMemos.m"]
+filter_bundles = ["com.apple.VoiceMemos"]
+frameworks = ["Foundation", "UIKit"]
+libs = ["substrate", "System"]
+cflags = ["-fno-objc-arc", "-fblocks", "-I${MEOW_HEADERS}", "-F${MEOW_VENDOR_LIB}", "-Isrc"]
+ldflags = ["-L${MEOW_VENDOR_LIB}"]
+
+[product.controlsix-music]
+kind = "tool"
+install = "usr/libexec/controlsix-music"
+src = ["src/controlsix-music.m"]
+frameworks = ["Foundation", "MediaPlayer"]
+libs = ["System"]
+cflags = ["-fno-objc-arc", "-Isrc"]
+
+[product.controlsix-ssh]
+kind = "tool"
+install = "usr/libexec/controlsix-ssh"
+src = ["src/controlsix-ssh.c"]
+frameworks = ["Foundation"]
+libs = ["System"]
+
+[product.controlsix-voice]
+kind = "tool"
+install = "usr/libexec/controlsix-voice"
+src = ["src/controlsix-voice.m"]
+frameworks = ["Foundation", "AVFoundation"]
+libs = ["System"]
+cflags = ["-fno-objc-arc", "-Isrc"]
+
+[package]
+id = "com.controlsix.ios6"
+name = "ControlSix"
+version = "0.19.81"
+description = "An iOS 7-style bottom control panel for iOS 6, rendered in the linen of Notification Center. Includes a single row of system controls with ScreenRecorderIOS6 integration, app-switcher-style media controls, dynamic track scrubbing for system players, YouTube and Telegacy, metallic sliders, brightness, volume and quick shortcuts."
+maintainer = "ControlSix"
+author = "ControlSix"
+section = "Tweaks"
+depends = "mobilesubstrate, firmware (>= 6.0), com.a3tweaks.flipswitch, openssh, shell-cmds"
+fields = { Suggests = "com.legacyios.screenrecorder (>= 0.1.8)", Conflicts = "com.controlsix.torchboost" }
+
+[[project.tree]]
+from = "resources/Library/ControlSix/Icons"
+to = "Library/ControlSix/Icons"
+
+[[project.file]]
+from = "build/armv7/controlsix-ssh"
+to = "usr/libexec/controlsix-ssh"
+mode = "4755"
+replace = true

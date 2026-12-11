@@ -1,0 +1,11 @@
+Package: com.controlsix.ios6
+Section: Tweaks
+Maintainer: ControlSix
+Architecture: iphoneos-arm
+Version: 0.19.81
+Depends: mobilesubstrate, firmware (>= 6.0), com.a3tweaks.flipswitch, openssh, shell-cmds
+Suggests: com.legacyios.screenrecorder (>= 0.1.8)
+Conflicts: com.controlsix.torchboost
+Description: An iOS 7-style bottom control panel for iOS 6, rendered in the linen of Notification Center. Includes a single row of system controls with ScreenRecorderIOS6 integration, app-switcher-style media controls, dynamic track scrubbing for system players, YouTube and Telegacy, metallic sliders, brightness, volume and quick shortcuts.
+Name: ControlSix
+Author: ControlSix
